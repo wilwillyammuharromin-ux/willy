@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Kamu</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      color: white;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+    }
+    #bg-video {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+    }
+    #slide-container {
+      position: absolute;
+      top: 30%;
+      left: 10%;
+      right: 10%;
+      text-align: center;
+    }
+    .slide {
+      display: none;
+      font-size: 1.5rem;
+      line-height: 1.6;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+    .slide.active {
+      display: block;
+      opacity: 1;
+    }
+    #controls {
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      text-align: center;
+    }
+    #controls button {
+      padding: 10px 20px;
+      margin: 0 10px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <!-- Video latar belakang -->
+  <video id="bg-video" autoplay loop muted>
+    <source src="naruto_background.mp4" type="video/mp4" />
+    <!-- bisa ganti ke file video Naruto favorit kamu -->
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- Slide teks -->
+  <div id="slide-container">
+    <div class="slide active">
+      <p>Sayangku, dari hari pertama kita bertemu, aku sudah tahu bahwa kamu istimewa ...</p>
+      <p>...</p>
+    </div>
+    <div class="slide">
+      <p>Kamu adalah cahaya di hari‑hariku, pelangi setelah hujan, tempat aku kembali ...</p>
+      <p>...</p>
+    </div>
+    <div class="slide">
+      <p>Di setiap detik yang kita lewati, aku semakin jatuh cinta dengan caramu tersenyum, perhatianmu, dan kebaikanmu...</p>
+      <p>...</p>
+    </div>
+    <!-- Tambah slide sebanyak yang kamu mau -->
+  </div>
+
+  <!-- Kontrol manual -->
+  <div id="controls">
+    <button id="prev">Sebelumnya</button>
+    <button id="next">Berikutnya</button>
+  </div>
+
+  <!-- Musik latar -->
+  <audio id="bg-music" loop>
+    <source src="heaven_song.mp3" type="audio/mpeg" />
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    let current = 0;
+    const total = slides.length;
+
+    function showSlide(idx) {
+      slides.forEach((s, i) => {
+        s.classList.remove('active');
+        if (i === idx) {
+          s.classList.add('active');
+        }
+      });
+    }
+
+    document.getElementById('next').addEventListener('click', () => {
+      current = (current + 1) % total;
+      showSlide(current);
+    });
+    document.getElementById('prev').addEventListener('click', () => {
+      current = (current - 1 + total) % total;
+      showSlide(current);
+    });
+
+    // Autoplay musik setelah halaman terbuka
+    window.addEvent
